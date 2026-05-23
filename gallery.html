@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RS Aggarwal Image Gallery</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: rgba(15, 23, 42, 0.72);
+      --panel: rgba(255, 255, 255, 0.08);
+      --panel-strong: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: rgba(226, 232, 240, 0.74);
+      --accent: #7dd3fc;
+      --accent-2: #a78bfa;
+      --ring: rgba(125, 211, 252, 0.28);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(125, 211, 252, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(167, 139, 250, 0.18), transparent 26%),
+        radial-gradient(circle at bottom center, rgba(34, 197, 94, 0.08), transparent 30%),
+        linear-gradient(180deg, #060816 0%, #0b1020 48%, #0f172a 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95), rgba(0,0,0,0.3), transparent);
+      opacity: 0.4;
+    }
+
+    .page {
+      position: relative;
+      width: min(1440px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .hero {
+      position: relative;
+      padding: 34px;
+      border-radius: var(--radius-xl);
+      border: var(--border);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.55));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -100px -140px auto;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.24), transparent 68%);
+      filter: blur(6px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: var(--border);
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 0 6px var(--ring);
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(2rem, 4vw, 4.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 920px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--panel);
+      border: var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .nav {
+      position: sticky;
+      top: 16px;
+      z-index: 20;
+      margin: 18px 0 26px;
+      padding: 12px;
+      border-radius: 999px;
+      background: rgba(8, 12, 24, 0.7);
+      border: var(--border);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .nav a:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(125, 211, 252, 0.22);
+    }
+
+    .section {
+      margin-top: 26px;
+      padding: 22px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.04);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2vw, 2rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section small {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(125, 211, 252, 0.36);
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 0.72 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(148, 163, 184, 0.18), rgba(125, 211, 252, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.001);
+    }
+
+    .filename {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+    }
+
+    .footer {
+      margin: 26px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      padding: 18px 0 0;
+    }
+
+    @media (max-width: 800px) {
+      .page {
+        width: min(100% - 20px, 1440px);
+        padding-top: 14px;
+      }
+
+      .hero {
+        padding: 22px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 16px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+
+      .nav {
+        border-radius: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">RS Aggarwal image collection</div>
+      <h1>Organized gallery by folder, ordered by filename.</h1>
+      <p>
+        This page groups all images from the three folders into clean sections and lists each image in ascending filename order so the set is easier to browse, compare, and review.
+      </p>
+      <div class="stats">
+        <div class="stat">
+          <strong>25</strong>
+          <span>Determinants images</span>
+        </div>
+        <div class="stat">
+          <strong>23</strong>
+          <span>Inverse Trignometric Functions images</span>
+        </div>
+        <div class="stat">
+          <strong>27</strong>
+          <span>Matrices images</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="#determinants">Determinants</a>
+      <a href="#inverse-trignometric-functions">Inverse Trignometric Functions</a>
+      <a href="#matrices">Matrices</a>
+    </nav>
+
+    <section class="section" id="determinants">
+      <div class="section-header">
+        <div>
+          <h2>Determinants</h2>
+          <small>25 images, sorted by filename from Screenshot (961).png to Screenshot (985).png</small>
+        </div>
+      </div>
+      <div class="gallery">
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (961).png" alt="Screenshot 961 in Determinants"></div><div class="filename">Screenshot (961).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (962).png" alt="Screenshot 962 in Determinants"></div><div class="filename">Screenshot (962).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (963).png" alt="Screenshot 963 in Determinants"></div><div class="filename">Screenshot (963).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (964).png" alt="Screenshot 964 in Determinants"></div><div class="filename">Screenshot (964).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (965).png" alt="Screenshot 965 in Determinants"></div><div class="filename">Screenshot (965).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (966).png" alt="Screenshot 966 in Determinants"></div><div class="filename">Screenshot (966).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (967).png" alt="Screenshot 967 in Determinants"></div><div class="filename">Screenshot (967).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (968).png" alt="Screenshot 968 in Determinants"></div><div class="filename">Screenshot (968).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (969).png" alt="Screenshot 969 in Determinants"></div><div class="filename">Screenshot (969).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (970).png" alt="Screenshot 970 in Determinants"></div><div class="filename">Screenshot (970).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (971).png" alt="Screenshot 971 in Determinants"></div><div class="filename">Screenshot (971).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (972).png" alt="Screenshot 972 in Determinants"></div><div class="filename">Screenshot (972).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (973).png" alt="Screenshot 973 in Determinants"></div><div class="filename">Screenshot (973).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (974).png" alt="Screenshot 974 in Determinants"></div><div class="filename">Screenshot (974).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (975).png" alt="Screenshot 975 in Determinants"></div><div class="filename">Screenshot (975).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (976).png" alt="Screenshot 976 in Determinants"></div><div class="filename">Screenshot (976).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (977).png" alt="Screenshot 977 in Determinants"></div><div class="filename">Screenshot (977).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (978).png" alt="Screenshot 978 in Determinants"></div><div class="filename">Screenshot (978).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (979).png" alt="Screenshot 979 in Determinants"></div><div class="filename">Screenshot (979).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (980).png" alt="Screenshot 980 in Determinants"></div><div class="filename">Screenshot (980).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (981).png" alt="Screenshot 981 in Determinants"></div><div class="filename">Screenshot (981).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (982).png" alt="Screenshot 982 in Determinants"></div><div class="filename">Screenshot (982).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (983).png" alt="Screenshot 983 in Determinants"></div><div class="filename">Screenshot (983).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (984).png" alt="Screenshot 984 in Determinants"></div><div class="filename">Screenshot (984).png</div><div class="meta">Determinants</div></article>
+        <article class="card"><div class="thumb"><img src="Determinants/Screenshot (985).png" alt="Screenshot 985 in Determinants"></div><div class="filename">Screenshot (985).png</div><div class="meta">Determinants</div></article>
+      </div>
+    </section>
+
+    <section class="section" id="inverse-trignometric-functions">
+      <div class="section-header">
+        <div>
+          <h2>Inverse Trignometric Functions</h2>
+          <small>23 images, sorted by filename from Screenshot (986).png to Screenshot (1008).png</small>
+        </div>
+      </div>
+      <div class="gallery">
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (986).png" alt="Screenshot 986 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (986).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (987).png" alt="Screenshot 987 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (987).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (988).png" alt="Screenshot 988 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (988).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (989).png" alt="Screenshot 989 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (989).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (990).png" alt="Screenshot 990 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (990).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (991).png" alt="Screenshot 991 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (991).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (992).png" alt="Screenshot 992 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (992).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (993).png" alt="Screenshot 993 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (993).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (994).png" alt="Screenshot 994 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (994).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (995).png" alt="Screenshot 995 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (995).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (996).png" alt="Screenshot 996 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (996).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (997).png" alt="Screenshot 997 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (997).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (998).png" alt="Screenshot 998 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (998).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (999).png" alt="Screenshot 999 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (999).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (1000).png" alt="Screenshot 1000 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (1000).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (1001).png" alt="Screenshot 1001 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (1001).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (1002).png" alt="Screenshot 1002 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (1002).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (1003).png" alt="Screenshot 1003 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (1003).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (1004).png" alt="Screenshot 1004 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (1004).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (1005).png" alt="Screenshot 1005 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (1005).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (1006).png" alt="Screenshot 1006 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (1006).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (1007).png" alt="Screenshot 1007 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (1007).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+        <article class="card"><div class="thumb"><img src="Inverse Trignometric Functions/Screenshot (1008).png" alt="Screenshot 1008 in Inverse Trignometric Functions"></div><div class="filename">Screenshot (1008).png</div><div class="meta">Inverse Trignometric Functions</div></article>
+      </div>
+    </section>
+
+    <section class="section" id="matrices">
+      <div class="section-header">
+        <div>
+          <h2>Matrices</h2>
+          <small>27 images, sorted by filename from Screenshot (934).png to Screenshot (960).png</small>
+        </div>
+      </div>
+      <div class="gallery">
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (934).png" alt="Screenshot 934 in Matrices"></div><div class="filename">Screenshot (934).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (935).png" alt="Screenshot 935 in Matrices"></div><div class="filename">Screenshot (935).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (936).png" alt="Screenshot 936 in Matrices"></div><div class="filename">Screenshot (936).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (937).png" alt="Screenshot 937 in Matrices"></div><div class="filename">Screenshot (937).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (938).png" alt="Screenshot 938 in Matrices"></div><div class="filename">Screenshot (938).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (939).png" alt="Screenshot 939 in Matrices"></div><div class="filename">Screenshot (939).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (940).png" alt="Screenshot 940 in Matrices"></div><div class="filename">Screenshot (940).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (941).png" alt="Screenshot 941 in Matrices"></div><div class="filename">Screenshot (941).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (942).png" alt="Screenshot 942 in Matrices"></div><div class="filename">Screenshot (942).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (943).png" alt="Screenshot 943 in Matrices"></div><div class="filename">Screenshot (943).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (944).png" alt="Screenshot 944 in Matrices"></div><div class="filename">Screenshot (944).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (945).png" alt="Screenshot 945 in Matrices"></div><div class="filename">Screenshot (945).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (946).png" alt="Screenshot 946 in Matrices"></div><div class="filename">Screenshot (946).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (947).png" alt="Screenshot 947 in Matrices"></div><div class="filename">Screenshot (947).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (948).png" alt="Screenshot 948 in Matrices"></div><div class="filename">Screenshot (948).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (949).png" alt="Screenshot 949 in Matrices"></div><div class="filename">Screenshot (949).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (950).png" alt="Screenshot 950 in Matrices"></div><div class="filename">Screenshot (950).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (951).png" alt="Screenshot 951 in Matrices"></div><div class="filename">Screenshot (951).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (952).png" alt="Screenshot 952 in Matrices"></div><div class="filename">Screenshot (952).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (953).png" alt="Screenshot 953 in Matrices"></div><div class="filename">Screenshot (953).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (954).png" alt="Screenshot 954 in Matrices"></div><div class="filename">Screenshot (954).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (955).png" alt="Screenshot 955 in Matrices"></div><div class="filename">Screenshot (955).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (956).png" alt="Screenshot 956 in Matrices"></div><div class="filename">Screenshot (956).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (957).png" alt="Screenshot 957 in Matrices"></div><div class="filename">Screenshot (957).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (958).png" alt="Screenshot 958 in Matrices"></div><div class="filename">Screenshot (958).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (959).png" alt="Screenshot 959 in Matrices"></div><div class="filename">Screenshot (959).png</div><div class="meta">Matrices</div></article>
+        <article class="card"><div class="thumb"><img src="Matrices/Screenshot (960).png" alt="Screenshot 960 in Matrices"></div><div class="filename">Screenshot (960).png</div><div class="meta">Matrices</div></article>
+      </div>
+    </section>
+
+    <div class="footer">
+      Built as a single local gallery file for quick browsing by folder and filename order.
+    </div>
+  </main>
+</body>
+</html>
